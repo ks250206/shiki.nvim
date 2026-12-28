@@ -7,6 +7,7 @@ syn keyword shikiKeyword module import as pub const type newtype struct enum tra
 syn keyword shikiKeyword effect effects extern macro fn let mut local affine dyn where
 syn keyword shikiKeyword use defer errdefer comptime assert requires ensures decreases invariant
 syn keyword shikiKeyword theorem axiom by exact apply trans rfl symm simp forall exists
+syn keyword shikiKeyword derive attributes linear once
 syn keyword shikiConditional if else match
 syn keyword shikiRepeat for in while loop break continue
 syn keyword shikiReturn return yield
@@ -27,9 +28,12 @@ syn match shikiFunction /\<[a-z_][A-Za-z0-9_]*\>\ze\s*(/
 syn match shikiNumber /\<\(0[xX][0-9a-fA-F_]\+\|0[oO][0-7_]\+\|0[bB][01_]\+\|[0-9][0-9_]*\(\.[0-9][0-9_]*\)\?\([eE][+-]\?[0-9][0-9_]*\)\?\)\([iu]\(8\|16\|32\|64\|128\)\|bf16\|f\(16\|32\|64\)\)\?\>/
 
 syn match shikiEscape contained /\\\([nrt0\\'"$]\|u{[0-9a-fA-F]\+}\)/
+syn region shikiInterpolation contained matchgroup=shikiDelimiter start=/{/ end=/}/ contains=shikiString,shikiChar,shikiNumber,shikiFunction,shikiTypeName,shikiInterpolation
+syn match shikiFormatBrace contained /{{\|}}/
 syn region shikiString start=/"/ skip=/\\./ end=/"/ contains=shikiEscape
 syn region shikiMultilineString start=/"""/ skip=/\\./ end=/"""/ contains=shikiEscape
-syn region shikiRawString start=/r#*"/ end=/"#*/
+syn region shikiRawString start=/\<r\z(#*\)"/ end=/"\z1/
+syn region shikiFormatString start=/\<f"/ skip=/\\./ end=/"/ contains=shikiEscape,shikiFormatBrace,shikiInterpolation
 syn match shikiChar /'\([^'\\\n]\|\\\(.\|u{[0-9a-fA-F]\+}\)\)'/
 
 syn match shikiLineComment /\/\/.*$/
@@ -55,6 +59,9 @@ hi def link shikiString String
 hi def link shikiMultilineString String
 hi def link shikiRawString String
 hi def link shikiChar Character
+hi def link shikiFormatString String
+hi def link shikiFormatBrace SpecialChar
+hi def link shikiDelimiter Special
 hi def link shikiLineComment Comment
 hi def link shikiBlockComment Comment
 
