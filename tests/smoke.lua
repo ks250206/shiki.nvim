@@ -44,6 +44,15 @@ local ok, err = pcall(function()
 
   vim.cmd("syntax on")
   assert(vim.b.current_syntax == "shiki", "expected fallback syntax 'shiki'")
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, { [[let s = f"{a.or("?")} {{x}}" linear]] })
+  local function group(col)
+    return vim.fn.synIDattr(vim.fn.synID(1, col, 1), "name")
+  end
+  local line = vim.api.nvim_get_current_line()
+  assert(group(9) == "shikiFormatString", "f-string prefix: " .. group(9))
+  assert(group(line:find("?", 1, true)) == "shikiString", "nested string in interpolation")
+  assert(group(line:find("{{", 1, true)) == "shikiFormatBrace", "escaped brace")
+  assert(group(#line) == "shikiKeyword", "keyword after f-string: " .. group(#line))
 end)
 
 if not ok then
