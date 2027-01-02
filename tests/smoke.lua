@@ -53,6 +53,10 @@ local ok, err = pcall(function()
   assert(group(line:find("?", 1, true)) == "shikiString", "nested string in interpolation")
   assert(group(line:find("{{", 1, true)) == "shikiFormatBrace", "escaped brace")
   assert(group(#line) == "shikiKeyword", "keyword after f-string: " .. group(#line))
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, { [[trait Handler[effect e] { async fn run() { fetch().await? } }]] })
+  local line2 = vim.api.nvim_get_current_line()
+  assert(group(line2:find("effect", 1, true)) == "shikiKeyword", "effect param keyword: " .. group(line2:find("effect", 1, true)))
+  assert(group(line2:find("await", 1, true)) == "shikiAsync", "postfix .await keyword: " .. group(line2:find("await", 1, true)))
 end)
 
 if not ok then

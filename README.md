@@ -2,7 +2,7 @@
 
 Neovim plugin for the [Shiki](https://github.com/ks250206/shiki-lang) programming language.
 
-Checked against [Shiki v0.14.0](https://github.com/ks250206/shiki-lang/releases/tag/v0.14.0). After updating, reinstall the parser with `:TSUpdate shiki`.
+Checked against [Shiki v0.15.2](https://github.com/ks250206/shiki-lang/releases/tag/v0.15.2). After updating, reinstall the parser with `:TSUpdate shiki`.
 
 ## Features
 
